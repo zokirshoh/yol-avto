@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Yo'l Avto</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 40 40"
+            role="img"
+            aria-label="Yo'l Avto logotipi"
+          >
+            <rect width="40" height="40" rx="10" fill="currentColor" />
+            <path
+              d="M10.5 8.5 L20 21 L29.5 8.5"
+              fill="none"
+              stroke="var(--accent-ink)"
+              stroke-width="4.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M20 21 V32"
+              fill="none"
+              stroke="var(--accent-ink)"
+              stroke-width="4.2"
+              stroke-linecap="round"
+            />
+            <path
+              d="M20 25 V27.6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>Yo'l <em>Avto</em></span>
+        </div>
+        <nav class="nav" aria-label="Asosiy">
+          <span id="tg-head"></span>
+          <button class="btn" id="open-cmp" type="button">
+            <span>Taqqoslash (<span id="cmp-n">0</span>)</span>
+          </button>
+          <button class="btn primary" id="open-add" type="button">
+            + E'lon qo'shish
+          </button>
+        </nav>
+      </header>
+      <section class="hero">
+        <h1>Ishonchli moshina savdosi: narx, yil va viloyat bo'yicha toping</h1>
+        <p>
+          Sotuvchi bilan to'g'ridan-to'g'ri bog'laning, moshinalarni yonma-yon
+          taqqoslang va oylik kredit to'lovini shu yerning o'zida hisoblang.
+        </p>
+        <input
+          id="q"
+          type="search"
+          placeholder="Marka yoki model: Gentra, Camry, Tracker..."
+          aria-label="Qidiruv"
+        />
+      </section>
+      <section class="filters" aria-label="Filtrlar">
+        <label
+          >Marka
+          <select id="f-brand"></select
+        ></label>
+        <label
+          >Viloyat
+          <select id="f-city"></select
+        ></label>
+        <label
+          >Yoqilg'i
+          <select id="f-fuel"></select
+        ></label>
+        <label
+          >Uzatma
+          <select id="f-trans"></select
+        ></label>
+        <label
+          >Kuzov
+          <select id="f-body"></select
+        ></label>
+        <label
+          >Yil (dan)
+          <input
+            id="f-year"
+            type="number"
+            inputmode="numeric"
+            placeholder="2018"
+            min="1990"
+            max="2030"
+        /></label>
+        <label
+          >Narx (dan, $)
+          <input
+            id="f-pmin"
+            type="number"
+            inputmode="numeric"
+            placeholder="5000"
+            min="0"
+        /></label>
+        <label
+          >Narx (gacha, $)
+          <input
+            id="f-price"
+            type="number"
+            inputmode="numeric"
+            placeholder="20000"
+            min="0"
+        /></label>
+        <label
+          >Probeg (gacha, km)
+          <input
+            id="f-km"
+            type="number"
+            inputmode="numeric"
+            placeholder="80000"
+            min="0"
+        /></label>
+      </section>
+      <div class="checks">
+        <label class="check"
+          ><input id="f-credit" type="checkbox" /> Kredit mumkin</label
+        >
+        <label class="check"
+          ><input id="f-exch" type="checkbox" /> Almashtirish mumkin</label
+        >
+        <label class="check"
+          ><input id="f-dealer" type="checkbox" /> Faqat egasidan</label
+        >
+      </div>
+      <div class="toolbar">
+        <div class="count">
+          <span id="count">0 ta e'lon</span><small id="avg"></small>
+        </div>
+        <div class="right">
+          <button
+            class="btn"
+            id="mine-only"
+            type="button"
+            aria-pressed="false"
+            hidden
+          >
+            <span>Mening e'lonlarim (<span id="mine-n">0</span>)</span>
+          </button>
+          <button class="btn" id="fav-only" type="button" aria-pressed="false">
+            <span>Saralanganlar (<span id="fav-n">0</span>)</span>
+          </button>
+          <select id="sort" aria-label="Saralash">
+            <option value="new">Yangilari avval</option>
+            <option value="price-asc">Arzonidan qimmatiga</option>
+            <option value="price-desc">Qimmatidan arzoniga</option>
+            <option value="year-desc">Yil: yangisi avval</option>
+            <option value="km-asc">Probeg kam</option>
+          </select>
+          <button class="btn" id="reset" type="button">Tozalash</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="rate">
+        <span>Kurs: 1 USD =</span>
+        <input
+          id="rate"
+          type="number"
+          inputmode="numeric"
+          min="1000"
+          step="50"
+          aria-label="Dollar kursi"
+        />
+        <span>so'm (taxminiy, o'zgartirishingiz mumkin)</span>
+      </div>
+    </div>
+    <div class="overlay" id="ov-detail" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="E'lon tafsilotlari"
+      >
+        <button class="btn small close" type="button" data-close>Yopish</button>
+        <div class="m-body" id="detail-body"></div>
+      </div>
+    </div>
+    <div class="overlay" id="ov-cmp" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Taqqoslash"
+      >
+        <button class="btn small close" type="button" data-close>Yopish</button>
+        <div class="m-body" id="cmp-body"></div>
+      </div>
+    </div>
+    <div class="overlay" id="ov-add" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Yangi e'lon"
+        style="max-width: 700px"
+      >
+        <button class="btn small close" type="button" data-close>Yopish</button>
+        <div class="m-body">
+          <h2 style="font-size: 22px; margin-bottom: 14px">
+            Yangi e'lon qo'shish
+          </h2>
+          <form id="add-form" class="form" novalidate>
+            <label
+              >Marka <input id="a-brand" list="brands" placeholder="Chevrolet"
+            /></label>
+            <label>Model <input id="a-model" placeholder="Gentra" /></label>
+            <label
+              >Yil
+              <input
+                id="a-year"
+                type="number"
+                inputmode="numeric"
+                min="1990"
+                max="2030"
+                placeholder="2022"
+            /></label>
+            <label
+              >Narx ($)
+              <input
+                id="a-price"
+                type="number"
+                inputmode="numeric"
+                min="500"
+                placeholder="12500"
+            /></label>
+            <label
+              >Probeg (km)
+              <input
+                id="a-km"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                placeholder="45000"
+            /></label>
+            <label
+              >Viloyat
+              <select id="a-city"></select
+            ></label>
+            <label
+              >Yoqilg'i
+              <select id="a-fuel"></select
+            ></label>
+            <label
+              >Uzatma
+              <select id="a-trans"></select
+            ></label>
+            <label
+              >Kuzov
+              <select id="a-body"></select
+            ></label>
+            <label
+              >Yuritma
+              <select id="a-drive"></select
+            ></label>
+            <label>Dvigatel <input id="a-engine" placeholder="1.5 L" /></label>
+            <label
+              >Ot kuchi
+              <input
+                id="a-hp"
+                type="number"
+                inputmode="numeric"
+                min="0"
+                placeholder="106"
+            /></label>
+            <label
+              >Rangi
+              <select id="a-color"></select
+            ></label>
+            <label
+              >Egalari soni
+              <select id="a-owners">
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+              </select></label
+            >
+            <div class="full">
+              <div
+                style="
+                  font-size: 13px;
+                  color: var(--muted);
+                  font-weight: 500;
+                  margin-bottom: 6px;
+                "
+              >
+                Jihozlar
+              </div>
+              <div class="feat" id="a-feat"></div>
+            </div>
+            <div class="full checks" style="margin: 0">
+              <label class="check"
+                ><input id="a-neg" type="checkbox" checked /> Narx
+                kelishiladi</label
+              >
+              <label class="check"
+                ><input id="a-exch" type="checkbox" /> Almashtirish
+                mumkin</label
+              >
+              <label class="check"
+                ><input id="a-credit" type="checkbox" /> Kredit mumkin</label
+              >
+            </div>
+            <label class="full"
+              >Rasmlar (6 tagacha)
+              <input id="a-photos" type="file" accept="image/*" multiple
+            /></label>
+            <div class="full previews" id="a-prev"></div>
+            <label
+              >Ismingiz <input id="a-seller" placeholder="Azizbek"
+            /></label>
+            <label
+              >Sotuvchi turi
+              <select id="a-stype">
+                <option>Egasi</option>
+                <option>Diler</option>
+              </select></label
+            >
+            <label
+              >Telefon
+              <input id="a-phone" type="tel" placeholder="+998 90 123 45 67"
+            /></label>
+            <label
+              >Telegram username (ixtiyoriy)
+              <input id="a-tg" placeholder="@username"
+            /></label>
+            <label class="full"
+              >Tavsif
+              <textarea
+                id="a-desc"
+                placeholder="Holati, hujjatlari, nega sotilayotgani haqida yozing"
+              ></textarea>
+            </label>
+            <div class="full err" id="a-err" role="alert"></div>
+            <div class="full btns">
+              <button class="btn primary" id="a-submit" type="submit">
+                E'lonni joylash
+              </button>
+              <button class="btn" type="button" data-close>Bekor qilish</button>
+            </div>
+          </form>
+          <datalist id="brands"></datalist>
+        </div>
+      </div>
+    </div>
+    <div id="toast" role="status" aria-live="polite" hidden></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

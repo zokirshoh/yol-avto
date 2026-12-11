@@ -1,0 +1,44 @@
+/*
+ Yo'l Avto: moshina savdosi sayti, backend va Telegram bot, hammasi BITTA faylda (Node.js).
+
+ Bu fayl papkadagi (server.js, src/, public/) barcha fayllardan avtomatik yig'ilgan: `node build.js`.
+ Uni tahrirlash o'rniga papkadagi fayllarni tahrirlang va qayta yig'ing.
+
+ Faqat Node.js 18 yoki yangiroq kerak (https://nodejs.org). Hech qanday paket o'rnatish shart emas.
+
+ ISHGA TUSHIRISH
+     node yol_avto.js
+ Brauzerda http://localhost:8000 ni oching. Sayt va e'lonlar shu zahoti ishlaydi.
+
+ TELEGRAM BOTNI ULASH
+  1. Telegramda @BotFather ga kiring, /newbot yozing, bot nomi va username bering. U sizga TOKEN beradi.
+     Botingiz havolasi: https://t.me/<bergan_username_ingiz>
+  2. Tokenni berib ishga tushiring:
+         BOT_TOKEN="123456:ABC..." node yol_avto.js        (Windows PowerShell: $env:BOT_TOKEN="..."; node yol_avto.js)
+  3. Botga Telegramda /id yozing. U sizning chat ID raqamingizni qaytaradi.
+  4. Shu ID ni admin qilib qayta ishga tushiring (bir nechta bo'lsa vergul bilan):
+         BOT_TOKEN="123456:ABC..." ADMIN_CHAT_IDS="11111111,22222222" node yol_avto.js
+ Shundan keyin saytdagi har bir ariza va yangi e'lon (barcha ma'lumoti, rasmi va tugmalari bilan)
+ adminlarga Telegramda keladi. Mijozlar botda katalogni ko'radi, kredit hisoblaydi, ariza qoldiradi.
+
+ SOZLAMALAR (muhit o'zgaruvchilari, hammasi ixtiyoriy)
+     PORT=8000              sayt porti
+     HOST=0.0.0.0           tinglanadigan manzil
+     DATA_DIR=yol_avto_data ma'lumotlar papkasi (e'lonlar, rasmlar, arizalar; zaxira nusxasini oling)
+     CREDIT_RATE=22         kredit yillik foizi
+     USD_UZS=12800          dollar kursi
+     TRUST_PROXY=1          nginx/Cloudflare orqasida ishlasa
+     Qiymatlarni shu fayl yonidagi .env faylga ham yozish mumkin (BOT_TOKEN=..., ADMIN_CHAT_IDS=...).
+
+ ADMIN BUYRUQLARI (botda, faqat adminlar uchun)
+     /stats       statistika
+     /leads       oxirgi arizalar
+     /del 15      15-raqamli e'lonni o'chirish
+
+ ESLATMALAR
+  - Dastlabki 13 ta e'lon namuna: telefon raqamlari soxta. Haqiqiy e'lonlar kelgach /del bilan o'chiring.
+  - Internetga chiqarish uchun fayl doim ishlab turadigan serverga (VPS) qo'yiladi. HTTPS uchun oldiga
+    nginx yoki Caddy qo'ying. Doim ishlashi uchun: npm i -g pm2 && pm2 start yol_avto.js
+  - Tokenni hech kimga bermang va kodga yozmang.
+  - Sayt fayllari shu fayl oxirida "//#file" va "//|" belgili qatorlarda turadi. Belgilarni o'chirmang.
+*/
